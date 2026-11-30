@@ -71,6 +71,7 @@ function renderRecent() {
 }
 
 function lookup(text, { remember = true } = {}) {
+  if (remember) { try { window.adUse && window.adUse(); } catch (_) {} } // 내 앱 현황: 기능 사용(코드 검색) — 처음 열 때 자동 표시는 제외
   state.chordText = text.trim();
   $("#chord-input").value = state.chordText;
   state.voicingIdx = 0;
@@ -414,6 +415,7 @@ function toggleTuner() {
   tuner = new Tuner(onTunerUpdate, { sensitivity, minHz, maxHz });
   btn.textContent = "마이크 연결 중…";
   // 클릭 이벤트 안에서 바로 start() 호출해야 휴대폰에서 오디오가 켜짐
+  try { window.adUse && window.adUse(); } catch (_) {} // 내 앱 현황: 기능 사용(튜너)
   tuner.start().then(() => {
     btn.textContent = "튜너 정지";
     btn.classList.add("on");
